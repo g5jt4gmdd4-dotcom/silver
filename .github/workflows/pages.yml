@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - master
+      - codex/solid-silver-pages
   workflow_dispatch:
 
 permissions:

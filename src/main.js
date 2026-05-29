@@ -43,13 +43,14 @@ const pendantGroup = new THREE.Group();
 scene.add(pendantGroup);
 
 const silverMaterial = new THREE.MeshPhysicalMaterial({
-  color: 0xd2d4d3,
+  color: 0xd8dad9,
   metalness: 1,
-  roughness: 0.075,
-  clearcoat: 1,
-  clearcoatRoughness: 0.035,
+  roughness: 0.16,
+  clearcoat: 0.38,
+  clearcoatRoughness: 0.12,
   reflectivity: 1,
-  envMapIntensity: 3.6,
+  envMapIntensity: 2.35,
+  side: THREE.DoubleSide,
 });
 
 const keyLight = new THREE.DirectionalLight(0xffffff, 5.2);
@@ -73,12 +74,12 @@ const familyNames = ["Molten drop", "Slime mass", "Twin pour", "Liquid nugget", 
 function createStudioEnvironment() {
   const size = 256;
   const palettes = [
-    ["#050607", "#f9fbff", "#15191c", "#8ca7be"],
-    ["#f7f5ef", "#070809", "#2d3438", "#d6e3ef"],
-    ["#0b0c0d", "#fdfbf5", "#45484b", "#b6c7d8"],
-    ["#111315", "#ffffff", "#171b20", "#7b8791"],
-    ["#f1efe8", "#050607", "#c3d6e8", "#24282d"],
-    ["#060708", "#e8eef6", "#101317", "#ffffff"],
+    ["#202326", "#dfe4e7", "#676f75", "#b8c3c9"],
+    ["#e4e2dc", "#2a2d30", "#7a848b", "#ccd5dc"],
+    ["#262a2e", "#eef0ed", "#8d969c", "#bac7d0"],
+    ["#303438", "#f1f1ee", "#5f6870", "#aeb7bd"],
+    ["#d8d6cf", "#34383c", "#b9c9d8", "#626b72"],
+    ["#25282c", "#d7dee5", "#646c74", "#f0f0ec"],
   ];
 
   const faces = palettes.map((colors, face) => {
@@ -94,8 +95,10 @@ function createStudioEnvironment() {
     context.fillStyle = gradient;
     context.fillRect(0, 0, size, size);
 
-    context.fillStyle = face % 2 === 0 ? "rgba(255,255,255,0.54)" : "rgba(0,0,0,0.5)";
-    context.fillRect(size * 0.08, 0, size * 0.26, size);
+    context.fillStyle = face % 2 === 0 ? "rgba(255,255,255,0.24)" : "rgba(20,24,27,0.18)";
+    context.fillRect(size * 0.08, 0, size * 0.34, size);
+    context.fillStyle = face % 2 === 0 ? "rgba(84,96,108,0.18)" : "rgba(255,255,255,0.18)";
+    context.fillRect(size * 0.64, 0, size * 0.22, size);
     return envCanvas;
   });
 
