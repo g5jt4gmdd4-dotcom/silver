@@ -1,0 +1,16 @@
+{
+  "name": "melted-silver-pendant-generator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite build && node server.js",
+    "build": "vite build --base=./",
+    "preview": "node server.js"
+  },
+  "dependencies": {
+    "vite": "^7.2.4",
+    "three": "^0.181.2"
+  },
+  "devDependencies": {}
+}

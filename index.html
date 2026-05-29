@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Melted Silver Pendant Generator</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="stage" aria-label="Anteprima 3D del ciondolo">
+        <canvas id="scene"></canvas>
+      </section>
+
+      <aside class="panel" aria-label="Controlli generatore">
+        <div>
+          <p class="eyebrow">Generatore 3D</p>
+          <h1>Melted Silver Pendants</h1>
+        </div>
+
+        <div class="button-row">
+          <button id="generate" class="primary" type="button">
+            <span aria-hidden="true">↻</span>
+            Genera
+          </button>
+          <button id="export" type="button">
+            <span aria-hidden="true">↓</span>
+            Esporta STL
+          </button>
+        </div>
+
+        <dl class="stats">
+          <div>
+            <dt>Seed</dt>
+            <dd id="seed">-</dd>
+          </div>
+          <div>
+            <dt>Poligoni</dt>
+            <dd id="polygons">-</dd>
+          </div>
+          <div>
+            <dt>Dimensioni</dt>
+            <dd id="size">-</dd>
+          </div>
+          <div>
+            <dt>Forma</dt>
+            <dd id="family">-</dd>
+          </div>
+        </dl>
+
+        <label class="control">
+          <span>Complessità</span>
+          <input id="complexity" type="range" min="0" max="100" value="78" />
+        </label>
+
+        <label class="control">
+          <span>Spessore</span>
+          <input id="thickness" type="range" min="0" max="100" value="52" />
+        </label>
+
+        <label class="control">
+          <span>Irregolarità</span>
+          <input id="melt" type="range" min="0" max="100" value="74" />
+        </label>
+      </aside>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
